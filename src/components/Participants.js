@@ -82,9 +82,9 @@ function Participants() {
   const avatar = selected ? getAvatar(selected, photos) : null;
 
   const tabs = [
-    {id:'Organisation', label:'🎯 Présidium', color:'#D4A843'},
-    {id:'ECOFIN', label:'💰 ECOFIN', color:'#D4A843'},
-    {id:'SOCHUM', label:'🕊️ SOCHUM', color:'#10B981'},
+    {id:'Organisation', label:' Organisation', color:'#D4A843'},
+    {id:'ECOFIN', label:' ECOFIN', color:'#D4A843'},
+    {id:'SOCHUM', label:' SOCHUM', color:'#10B981'},
   ];
 
   return (

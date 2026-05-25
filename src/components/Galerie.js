@@ -3,16 +3,49 @@ import { DAYS } from '../data/data';
 
 const PHOTOS = {
   0: [
-    '/photos/j1-ecofin-1.jpg',
-    '/photos/j1-ecofin-2.jpg',
-    '/photos/j1-ecofin-3.jpg',
-    '/photos/j1-ecofin-4.jpg',
-    '/photos/j1-ecofin-5.jpg',
-    '/photos/j1-ecofin-6.jpg',
+    '/photos/j1-ecofin-1.webp',
+    '/photos/j1-ecofin-2.webp',
+    '/photos/j1-ecofin-3.webp',
+    '/photos/j1-ecofin-4.webp',
+    '/photos/j1-ecofin-5.webp',
+    '/photos/j1-ecofin-6.webp',
   ],
-  1: [],
-  2: [],
-  3: [],
+  1: [
+    '/photos/j2-ecofin-1.webp',
+    '/photos/j2-ecofin-2.webp',
+    '/photos/j2-ecofin-3.webp',
+    '/photos/j2-ecofin-4.webp',
+    '/photos/j2-ecofin-5.webp',
+    '/photos/j2-ecofin-6.webp',
+    '/photos/j2-ecofin-7.webp',
+  ],
+  2: [
+    '/photos/j1-sochum-1.webp',
+    '/photos/j1-sochum-2.webp',
+    '/photos/j1-sochum-3.webp',
+    '/photos/j1-sochum-4.webp',
+    '/photos/j1-sochum-5.webp',
+    '/photos/j1-sochum-6.webp',
+    '/photos/j1-sochum-7.webp',
+    '/photos/j1-sochum-8.webp',
+    '/photos/j1-sochum-9.webp',
+  ],
+  3: [
+    '/photos/j2-sochum-1.webp',
+    '/photos/j2-sochum-2.webp',
+    '/photos/j2-sochum-3.webp',
+    '/photos/j2-sochum-4.webp',
+    '/photos/j2-sochum-5.webp',
+    '/photos/j2-sochum-6.webp',
+    '/photos/j2-sochum-8.webp',
+  ],
+};
+
+const VIDEOS = {
+  0: 'https://www.youtube.com/embed/Gq4Le_3aBLo?rel=0&showinfo=0',
+  1: '/photos/j2-ecofin-video.mp4',
+  2: '',
+  3: '',
 };
 
 function Galerie() {
@@ -20,6 +53,7 @@ function Galerie() {
   const [activePhoto, setActivePhoto] = useState(null);
   const d = DAYS[activeDay];
   const photos = PHOTOS[activeDay];
+  const video = VIDEOS[activeDay];
 
   const labels = [
     '📅 Session 1 — Jour 1',
@@ -38,7 +72,6 @@ function Galerie() {
           <div className="gold-line"></div>
         </div>
 
-        {/* ONGLETS */}
         <div className="tab-pills">
           {labels.map((label, i) => (
             <button
@@ -52,7 +85,6 @@ function Galerie() {
         </div>
 
         <div className="galerie-card">
-          {/* HEADER */}
           <div className="galerie-header">
             <div className="galerie-day-icon">
               <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="2">
@@ -70,33 +102,22 @@ function Galerie() {
 
           <p className="galerie-desc">{d.desc}</p>
 
-          {/* PHOTOS REELLES */}
+          {/* PHOTOS */}
           {photos.length > 0 ? (
             <div style={{padding:'0 32px 28px'}}>
-              <div style={{
-                display:'grid',
-                gridTemplateColumns:'repeat(auto-fill,minmax(200px,1fr))',
-                gap:'12px',
-                marginBottom:'16px'
-              }}>
-                {photos.map((src, i) => (
+              <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fill,minmax(200px,1fr))',gap:'12px',arginBottom:'16px'}}>
+                {photos.map((photoSrc, photoIndex) => (
                   <div
-                    key={i}
-                    onClick={() => setActivePhoto(src)}
-                    style={{
-                      aspectRatio:'4/3',
-                      borderRadius:'12px',
-                      overflow:'hidden',
-                      cursor:'pointer',
-                      border:'1px solid var(--border)',
-                      transition:'.3s',
-                    }}
+                    key={photoIndex}
+                    onClick={() => setActivePhoto(photoSrc)}
+                    style={{aspectRatio:'4/3',borderRadius:'12px',overflow:'hidden',cursor:'pointer',border:'1px solid var(--border)',transition:'.3s'}}
                     onMouseOver={e => e.currentTarget.style.transform='scale(1.03)'}
                     onMouseOut={e => e.currentTarget.style.transform='scale(1)'}
                   >
                     <img
-                      src={src}
-                      alt={`Photo ${i+1}`}
+                      src={photoSrc}
+                      alt={`Moment ${photoIndex+1}`}
+                      loading="lazy"
                       style={{width:'100%',height:'100%',objectFit:'cover'}}
                     />
                   </div>
@@ -117,15 +138,44 @@ function Galerie() {
                 <p style={{color:'var(--blue-light)'}}>Photos — {d.date}</p>
                 <span style={{color:'var(--muted)'}}>À venir</span>
               </div>
-              <div className="media-ph" style={{background:'linear-gradient(135deg,rgba(139,92,246,.08),rgba(139,92,246,.03))',border:'1px solid rgba(139,92,246,.15)'}}>
-                <svg viewBox="0 0 24 24" stroke="#8b5cf6" fill="none" strokeWidth="1.5" width="36" height="36">
-                  <polygon points="5 3 19 12 5 21 5 3"/>
-                </svg>
-                <p style={{color:'#8b5cf6'}}>Vidéos — {d.date}</p>
-                <span style={{color:'var(--muted)'}}>À venir</span>
-              </div>
+
+              {/* VIDEO */}
+              {video ? (
+                <div style={{borderRadius:'14px',overflow:'hidden',border:'1px solid var(--border)',aspectRatio:'16/9'}}>
+                  <iframe
+                    width="100%"
+                    height="100%"
+                    src={video}
+                    title="GUIMUN Video"
+                    frameBorder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowFullScreen
+                    style={{display:'block'}}
+                  ></iframe>
+                </div>
+              ) : (
+                <div className="media-ph" style={{background:'linear-gradient(135deg,rgba(139,92,246,.08),rgba(139,92,246,.03))',border:'1px solid rgba(139,92,246,.15)'}}>
+                  <svg viewBox="0 0 24 24" stroke="#8b5cf6" fill="none" strokeWidth="1.5" width="36" height="36">
+                    <polygon points="5 3 19 12 5 21 5 3"/>
+                  </svg>
+                  <p style={{color:'#8b5cf6'}}>Vidéos — {d.date}</p>
+                  <span style={{color:'var(--muted)'}}>À venir</span>
+                </div>
+              )}
             </div>
           )}
+
+          {photos.length > 0 && video && (
+  <div style={{padding:'0 32px 28px'}}>
+    <div style={{fontSize:'.82rem',color:'var(--muted)',marginBottom:'12px',fontWeight:'600'}}>🎬 Vidéo</div>
+    <video
+      controls
+      style={{width:'100%',borderRadius:'14px',border:'1px solid var(--border)'}}
+    >
+      <source src={video} type="video/mp4"/>
+    </video>
+  </div>
+)}
 
           {/* CITATIONS */}
           <div className="galerie-quotes">
@@ -135,8 +185,8 @@ function Galerie() {
               </svg>
               Citations Marquantes
             </div>
-            {d.quotes.map((q, i) => (
-              <div className="quote-card" key={i}>
+            {d.quotes.map((q, qi) => (
+              <div className="quote-card" key={qi}>
                 <div className="quote-text">"{q.t}"</div>
                 <div className="quote-author">— {q.a}</div>
               </div>
@@ -149,25 +199,15 @@ function Galerie() {
       {activePhoto && (
         <div
           onClick={() => setActivePhoto(null)}
-          style={{
-            position:'fixed',inset:0,background:'rgba(0,0,0,.92)',
-            zIndex:2000,display:'flex',alignItems:'center',
-            justifyContent:'center',padding:'20px',cursor:'pointer'
-          }}
+          style={{position:'fixed',inset:0,background:'rgba(0,0,0,.92)',zIndex:2000,display:'flex',alignItems:'center',justifyContent:'center',padding:'20px',cursor:'pointer'}}
         >
           <img
             src={activePhoto}
-            alt="Photo agrandie"
+            alt="Agrandissement"
             style={{maxWidth:'90vw',maxHeight:'90vh',borderRadius:'12px',objectFit:'contain'}}
           />
           <button
-            style={{
-              position:'absolute',top:'20px',right:'20px',
-              background:'rgba(255,255,255,.1)',border:'1px solid rgba(255,255,255,.2)',
-              borderRadius:'50%',width:'40px',height:'40px',
-              color:'#fff',fontSize:'1.2rem',cursor:'pointer',
-              display:'flex',alignItems:'center',justifyContent:'center'
-            }}
+            style={{position:'absolute',top:'20px',right:'20px',background:'rgba(255,255,255,.1)',border:'1px solid rgba(255,255,255,.2)',borderRadius:'50%',width:'40px',height:'40px',color:'#fff',fontSize:'1.2rem',cursor:'pointer',display:'flex',alignItems:'center',justifyContent:'center'}}
           >✕</button>
         </div>
       )}
